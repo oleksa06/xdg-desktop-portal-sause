@@ -41,11 +41,12 @@ window and needs `libpipewire`, `libglvnd` and `libdrm`; `--check` does neither.
 ## Switching on and back
 
 Installing changes nothing by itself: which portal answers is written in
-`portals.conf(5)`. A file in `~/.config/xdg-desktop-portal/` replaces the one of
-the system as a whole, so it has to hold all of its lines. `xdg-desktop-portal`
+`portals.conf(5)`. A file in `~/.config/xdg-desktop-portal/` comes first, and what
+it does not settle is looked up in the one of the system. `xdg-desktop-portal`
 reads it when it starts.
 
-`~/.config/xdg-desktop-portal/niri-portals.conf`, in which the GNOME portal answers nothing any more:
+`~/.config/xdg-desktop-portal/niri-portals.conf`, in which the GNOME portal is not asked for
+anything the others can do:
 
     [preferred]
     default=gtk;
