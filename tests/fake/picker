@@ -1,0 +1,10 @@
+#!/bin/sh
+# Stands in for our window: writes down the request, then does what $FAKE_LOG/pick says.
+cat > "$FAKE_LOG/$$.part" && mv "$FAKE_LOG/$$.part" "$FAKE_LOG/$$.asked"
+read -r pick < "$FAKE_LOG/pick"
+case "$pick" in
+refuse) exit 1 ;;
+crash) kill -SEGV $$ ;;
+wait) exec sleep 60 ;;
+*) printf '%s\n' "$pick" ;;
+esac

@@ -1,17 +1,18 @@
 # xdg-desktop-portal-sause
 
 A desktop portal for niri. When a program asks for a file, the window is
-[Filer](../filer) instead of Nautilus. Sharing the screen comes next. Everything
-else is left to the portals that are there already.
+[Filer](../filer) instead of Nautilus. When it asks to see the screen, a small window
+lets one choose what. Everything else is left to the portals that are there already.
 
     program -> xdg-desktop-portal -> org.freedesktop.impl.portal.desktop.sause -> filer --choose -
+                                                                             -> ...-sause-picker, then niri
 
 ## State
 
 | Interface | |
 |---|---|
 | FileChooser: OpenFile, SaveFile, SaveFiles | done |
-| ScreenCast | the window to choose is there, not connected yet |
+| ScreenCast: windows and monitors, remembered choices | done, not yet switched on; one window or monitor at a time |
 | Screenshot, PickColor | to be seen |
 
 Extra check boxes and lists of a program (`choices`) are not shown; they keep
@@ -19,7 +20,8 @@ their default values.
 
 ## What it needs
 
-`filer`, `xdg-desktop-portal`, `qt6-base` (6.12 or newer) and `systemd`.
+`filer`, `xdg-desktop-portal`, `qt6-base`, `qt6-declarative` and `qt6-svg` (6.12 or newer), `pipewire`
+(`pw-dump`), `systemd`, and niri itself for sharing.
 To build: `cmake`, `ninja`, `git` and a C++20 compiler (`base-devel`).
 
 ## Build

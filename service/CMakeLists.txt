@@ -1,9 +1,14 @@
 qt_add_library(portal_service STATIC
   bustypes.cpp bustypes.h
+  castsession.cpp castsession.h
   filechooser.cpp filechooser.h
   filer.cpp filer.h
+  helper.cpp helper.h
   names.cpp names.h
-  request.cpp request.h)
+  niricast.cpp niricast.h
+  request.cpp request.h
+  screencast.cpp screencast.h
+  session.cpp session.h)
 target_include_directories(portal_service PUBLIC ${CMAKE_CURRENT_SOURCE_DIR} ${CMAKE_BINARY_DIR}/generated)
 target_link_libraries(portal_service PUBLIC Qt6::Core Qt6::DBus PRIVATE portal_flags)
 

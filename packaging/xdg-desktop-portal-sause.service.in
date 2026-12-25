@@ -1,5 +1,5 @@
 [Unit]
-Description=Portal service (sause: files through Filer)
+Description=Portal service (sause: files through Filer, sharing the screen)
 PartOf=graphical-session.target
 After=graphical-session.target
 Requisite=graphical-session.target
@@ -8,5 +8,7 @@ Requisite=graphical-session.target
 Type=dbus
 BusName=@PORTAL_BUS_NAME@
 ExecStart=@CMAKE_INSTALL_FULL_LIBEXECDIR@/@PROJECT_NAME@
+# niri goes on capturing when we are gone, so this has to come after every end.
+ExecStopPost=@CMAKE_INSTALL_FULL_LIBEXECDIR@/@PROJECT_NAME@ --stop-casts
 Restart=on-failure
 Slice=session.slice

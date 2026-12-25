@@ -4,6 +4,7 @@
 
 #include <QDBusArgument>
 #include <QDBusMetaType>
+#include <QDBusVariant>
 #include <QList>
 #include <QString>
 #include <QVariantMap>
@@ -29,6 +30,17 @@ struct Choice {  // (ssa(ss)s)
     QList<StringPair> options;  // none: a check box
     QString initial;
 };
+struct PortalStream {  // (ua{sv})
+    uint node = 0;
+    QVariantMap about;
+};
+struct RestoreData {  // (suv)
+    QString vendor;
+    uint version = 0;
+    QDBusVariant data;
+};
+Q_DECLARE_METATYPE(PortalStream)
+Q_DECLARE_METATYPE(RestoreData)
 Q_DECLARE_METATYPE(FilterRule)
 Q_DECLARE_METATYPE(Filter)
 Q_DECLARE_METATYPE(StringPair)
@@ -42,6 +54,11 @@ QDBusArgument& operator<<(QDBusArgument& a, const StringPair& v);
 const QDBusArgument& operator>>(const QDBusArgument& a, StringPair& v);
 QDBusArgument& operator<<(QDBusArgument& a, const Choice& v);
 const QDBusArgument& operator>>(const QDBusArgument& a, Choice& v);
+
+QDBusArgument& operator<<(QDBusArgument& a, const PortalStream& v);
+const QDBusArgument& operator>>(const QDBusArgument& a, PortalStream& v);
+QDBusArgument& operator<<(QDBusArgument& a, const RestoreData& v);
+const QDBusArgument& operator>>(const QDBusArgument& a, RestoreData& v);
 
 void registerBusTypes();  // once, before anything is sent or received
 

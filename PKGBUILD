@@ -2,7 +2,7 @@
 pkgname=xdg-desktop-portal-sause
 pkgver=0.1.0
 pkgrel=1
-pkgdesc='Desktop portal for niri: files are chosen in Filer'
+pkgdesc='Desktop portal for niri: files are chosen in Filer, windows and screens in a window of its own'
 arch=('x86_64')
 license=('LicenseRef-none')
 depends=(
@@ -10,6 +10,7 @@ depends=(
   'glibc'
   'libgcc'
   'libstdc++'
+  'pipewire'              # pw-dump: the serial of a stream
   'qt6-base'
   'qt6-declarative'       # the window that asks what to share
   'qt6-svg'               # icons

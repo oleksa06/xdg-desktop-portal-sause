@@ -5,7 +5,8 @@
 #include <QByteArrayList>
 #include <QJsonObject>
 #include <QObject>
-#include <QProcess>
+
+#include "helper.h"
 
 class Filer : public QObject {
     Q_OBJECT
@@ -26,8 +27,6 @@ signals:
     void finished(const Filer::Answer& answer);  // once, never from within start(); deletes this later
 
 private:
-    void finish(const Answer& answer);
-    Answer read(int code, QProcess::ExitStatus status);
-    QProcess process_;
-    bool done_ = false;
+    static Answer read(const Helper::Result& result);
+    Helper* helper_ = nullptr;
 };

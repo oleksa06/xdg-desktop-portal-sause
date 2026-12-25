@@ -61,6 +61,7 @@ class TestFileChooser : public QObject {
         QProcessEnvironment env = QProcessEnvironment::systemEnvironment();
         env.insert(u"DBUS_SESSION_BUS_ADDRESS"_s, bus_.address());
         env.insert(u"FAKE_LOG"_s, tmp_->path());
+        env.insert(u"XDG_RUNTIME_DIR"_s, tmp_->path());
         env.insert(u"PATH"_s, path);
         service_->setProcessEnvironment(env);
         service_->setProcessChannelMode(QProcess::ForwardedErrorChannel);

@@ -1,0 +1,4 @@
+#!/bin/sh
+# The serial of a node is 5000 more than its number, unless there is none to be had.
+[ -e "$FAKE_LOG/noserial" ] && exit 1
+printf '[{"id":%s,"type":"PipeWire:Interface:Node","info":{"props":{"object.serial":%s}}}]\n' "$2" "$(($2 + 5000))"

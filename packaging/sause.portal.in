@@ -1,4 +1,4 @@
 [portal]
 DBusName=@PORTAL_BUS_NAME@
-Interfaces=org.freedesktop.impl.portal.FileChooser;
+Interfaces=org.freedesktop.impl.portal.FileChooser;org.freedesktop.impl.portal.ScreenCast;
 UseIn=niri

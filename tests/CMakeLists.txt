@@ -11,6 +11,10 @@ endfunction()
 
 portal_test(tst_names)
 portal_test(tst_filechooser)
+portal_test(tst_screencast)
+target_sources(tst_screencast PRIVATE fakemutter.h)
+add_test(NAME tst_screencast_slow COMMAND tst_screencast niriNeverStarts)
+set_tests_properties(tst_screencast_slow PROPERTIES ENVIRONMENT PORTAL_SLOW=1)
 
 # Renders the real picker to PNG files; see README.
 qt_add_executable(picker-shot shot.cpp fakeniri.h)

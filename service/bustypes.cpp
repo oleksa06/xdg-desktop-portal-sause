@@ -25,6 +25,11 @@ const QDBusArgument& operator>>(const QDBusArgument& a, StringPair& v) { return 
 QDBusArgument& operator<<(QDBusArgument& a, const Choice& v) { return put(a, v.id, v.label, v.options, v.initial); }
 const QDBusArgument& operator>>(const QDBusArgument& a, Choice& v) { return get(a, v.id, v.label, v.options, v.initial); }
 
+QDBusArgument& operator<<(QDBusArgument& a, const PortalStream& v) { return put(a, v.node, v.about); }
+const QDBusArgument& operator>>(const QDBusArgument& a, PortalStream& v) { return get(a, v.node, v.about); }
+QDBusArgument& operator<<(QDBusArgument& a, const RestoreData& v) { return put(a, v.vendor, v.version, v.data); }
+const QDBusArgument& operator>>(const QDBusArgument& a, RestoreData& v) { return get(a, v.vendor, v.version, v.data); }
+
 void registerBusTypes() {
     qDBusRegisterMetaType<QByteArrayList>();
     // From the inside out: a list is described by what it holds.
@@ -36,4 +41,7 @@ void registerBusTypes() {
     qDBusRegisterMetaType<QList<StringPair>>();
     qDBusRegisterMetaType<Choice>();
     qDBusRegisterMetaType<QList<Choice>>();
+    qDBusRegisterMetaType<PortalStream>();
+    qDBusRegisterMetaType<QList<PortalStream>>();
+    qDBusRegisterMetaType<RestoreData>();
 }
