@@ -27,6 +27,9 @@ To build: `cmake`, `ninja`, `git` and a C++20 compiler (`base-devel`).
     cmake --preset release && cmake --build --preset release && ctest --preset release
     cmake --preset asan && cmake --build --preset asan && ctest --preset asan
 
+`-DPORTAL_PROBE=ON` also builds `portal-probe`, which tries capturing on the real niri. It opens a
+window and needs `libpipewire`, `libglvnd` and `libdrm`; `--check` does neither.
+
 `makepkg -s` next to `PKGBUILD` builds a package of the last commit.
 
 ## Switching on and back

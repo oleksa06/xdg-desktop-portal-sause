@@ -13,6 +13,7 @@ endif()
 include(GNUInstallDirs)
 
 option(PORTAL_TESTS "Build the tests" ON)
+option(PORTAL_PROBE "Build the trial of capturing" OFF)
 option(PORTAL_SANITIZE "Build with ASan and UBSan" OFF)
 
 find_package(Qt6 6.12 REQUIRED COMPONENTS Core DBus)
@@ -32,6 +33,10 @@ add_subdirectory(service)
 if(PORTAL_TESTS)
   enable_testing()
   add_subdirectory(tests)
+endif()
+
+if(PORTAL_PROBE)
+  add_subdirectory(probe)
 endif()
 
 foreach(file xdg-desktop-portal-sause.service ${PORTAL_BUS_NAME}.service sause.portal)
