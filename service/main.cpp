@@ -9,6 +9,7 @@
 #include "bustypes.h"
 #include "filechooser.h"
 #include "niricast.h"
+#include "printing.h"
 #include "request.h"
 #include "screencast.h"
 #include "screenshot.h"
@@ -32,6 +33,7 @@ int main(int argc, char** argv) {
     QObject desktop;
     new FileChooser(requests, &desktop);
     new ScreenshotPortal(bus, requests, &desktop);
+    new Printing(bus, requests, &desktop);
     new ScreenCast(bus, requests, sessions, &desktop);
     // First the objects, then the name: whoever sees the name may call at once.
     if (!requests.registerOnBus() || !sessions.registerOnBus() || !bus.registerObject(u"/org/freedesktop/portal/desktop"_s, &desktop, QDBusConnection::ExportAdaptors) ||

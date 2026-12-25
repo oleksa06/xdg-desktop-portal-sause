@@ -1,0 +1,12 @@
+#!/bin/sh
+# Stands in for the print window: writes down what it was asked, one file per time, then
+# takes one line after the other from $FAKE_LOG/window.
+cat > "$FAKE_LOG/$$.part" && mv "$FAKE_LOG/$$.part" "$FAKE_LOG/$$.asked"
+read -r say < "$FAKE_LOG/window"
+sed -i 1d "$FAKE_LOG/window"
+case "$say" in
+refuse|'') exit 1 ;;
+crash) kill -SEGV $$ ;;
+wait) exec sleep 60 ;;
+*) printf '%s\n' "$say" ;;
+esac

@@ -1,7 +1,6 @@
 #include "castsession.h"
 
 #include <QCoreApplication>
-#include <QDBusPendingCallWatcher>
 #include <QDebug>
 #include <QJsonArray>
 #include <QJsonDocument>
@@ -9,6 +8,7 @@
 #include <QStandardPaths>
 
 #include "appinfo.h"
+#include "program.h"
 #include "screencast.h"
 
 using namespace Qt::StringLiterals;
@@ -97,16 +97,9 @@ static QString picker() {
 }
 
 void CastSession::ask(const QString& app) {
-    const QString program = app.isEmpty() ? session_->program() : QString();
-    if (program.isEmpty()) return openWindow(app, 0);
-    QDBusMessage m = QDBusMessage::createMethodCall(u"org.freedesktop.DBus"_s, u"/org/freedesktop/DBus"_s, u"org.freedesktop.DBus"_s, u"GetConnectionUnixProcessID"_s);
-    m << program;
-    auto* watcher = new QDBusPendingCallWatcher(bus_.asyncCall(m), this);
-    connect(watcher, &QDBusPendingCallWatcher::finished, this, [this, watcher, request = request_] {
-        watcher->deleteLater();
-        const QDBusMessage r = watcher->reply();
-        if (state_ != Starting || !request || request != request_) return;
-        openWindow({}, r.type() == QDBusMessage::ReplyMessage ? r.arguments().value(0).toUInt() : 0);
+    if (!app.isEmpty()) return openWindow(app, 0);
+    program::findProcess(bus_, this, session_->path(), [this, request = request_](qint64 pid) {
+        if (state_ == Starting && request && request == request_) openWindow({}, pid);
     });
 }
 

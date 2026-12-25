@@ -23,6 +23,7 @@ QtObject {
     readonly property color line: p.line
     readonly property color thumb: p.thumb
     readonly property color clear: "transparent"
+    readonly property color menu: Qt.tint(raised, hover)  // above other controls
     readonly property real disabled: 0.35
 
     // type
@@ -66,6 +67,10 @@ QtObject {
     readonly property int searchWidth: 240
     readonly property int noteWidth: 340
 
+    readonly property int menuWidth: 220
+    readonly property int menuRow: 28
+    readonly property int menuMaxHeight: 260
+
     // tiles
     readonly property int tilePad: 12            // around the icon, inside its plate
     readonly property int tileIcon: 64
@@ -84,7 +89,7 @@ QtObject {
     readonly property int sheetGap: 8
     readonly property int sheetLine: 4
     readonly property int sheetRadius: 3
-    readonly property color sheet: "#e9e9e9"
+    readonly property color sheet: dark ? "#e9e9e9" : "#ffffff"
     readonly property color sheetInk: "#a9a9a9"
     readonly property color sheetFaint: "#c9c9c9"
     readonly property int labelWidth: 100        // before a field

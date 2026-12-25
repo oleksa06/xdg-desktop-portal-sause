@@ -1,7 +1,7 @@
 # What our windows have in common: colours, sizes, small controls, names of programs.
 set_source_files_properties(qml/Theme.qml PROPERTIES QT_QML_SINGLETON_TYPE TRUE)
 set(LOOK_QML_FILES)
-foreach(name Theme Icon IconButton TextButton CheckRow ScrollThumb Switch AppIcon AskHeader)
+foreach(name Theme Icon IconButton TextButton CheckRow ScrollThumb Switch AppIcon AskHeader Drop)
   # Everything sits at the module root, so types resolve without extra qmldir files.
   set_source_files_properties(qml/${name}.qml PROPERTIES QT_RESOURCE_ALIAS ${name}.qml)
   list(APPEND LOOK_QML_FILES qml/${name}.qml)

@@ -13,6 +13,8 @@ lets one choose what. Everything else is left to the portals that are there alre
 |---|---|
 | FileChooser: OpenFile, SaveFile, SaveFiles | done |
 | ScreenCast: windows and monitors, remembered choices | done; one window or monitor at a time |
+| Print: saving as PDF | done |
+| Print: real printers | not yet; there is no CUPS on this computer |
 | Screenshot: PickColor | done |
 | Screenshot: pictures of the screen | not made; the program gets a failure |
 
@@ -32,6 +34,7 @@ To build: `cmake`, `ninja`, `git` and a C++20 compiler (`base-devel`).
 
 `build/tests/picker-shot OUT.png SCENE` saves a picture of the window that asks what to share, with made up
 windows; the scenes are listed at the top of `tests/shot.cpp`. Run it with `QT_QPA_PLATFORM=offscreen`.
+`build/tests/print-shot` does the same for the print window.
 
 `-DPORTAL_PROBE=ON` also builds `portal-probe`, which tries capturing on the real niri. It opens a
 window and needs `libpipewire`, `libglvnd` and `libdrm`; `--check` does neither.
@@ -53,6 +56,7 @@ anything the others can do:
     org.freedesktop.impl.portal.FileChooser=sause;
     org.freedesktop.impl.portal.ScreenCast=sause;
     org.freedesktop.impl.portal.Screenshot=sause;
+    org.freedesktop.impl.portal.Print=sause;
     org.freedesktop.impl.portal.Secret=gnome-keyring;
     org.freedesktop.impl.portal.GlobalShortcuts=none;
     org.freedesktop.impl.portal.RemoteDesktop=none;

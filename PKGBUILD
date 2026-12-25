@@ -2,7 +2,7 @@
 pkgname=xdg-desktop-portal-sause
 pkgver=0.1.0
 pkgrel=1
-pkgdesc='Desktop portal for niri: files are chosen in Filer, windows and screens in a window of its own'
+pkgdesc='Desktop portal for niri: files are chosen in Filer, windows, screens and prints in windows of its own'
 arch=('x86_64')
 license=('LicenseRef-none')
 depends=(

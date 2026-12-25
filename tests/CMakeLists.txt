@@ -27,3 +27,14 @@ target_compile_definitions(tst_picker PRIVATE PICKER_BINARY="$<TARGET_FILE:xdg-d
 add_dependencies(tst_picker xdg-desktop-portal-sause-picker)
 add_test(NAME tst_picker COMMAND tst_picker)
 set_tests_properties(tst_picker PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen" TIMEOUT 60)
+
+qt_add_executable(print-shot printshot.cpp)
+target_link_libraries(print-shot PRIVATE portal_printing portal_printingplugin portal_flags)
+
+portal_test(tst_printing)
+qt_add_executable(tst_printwindow tst_printwindow.cpp)
+target_link_libraries(tst_printwindow PRIVATE Qt6::Test portal_printing portal_printingplugin portal_flags)
+target_compile_definitions(tst_printwindow PRIVATE PRINT_BINARY="$<TARGET_FILE:xdg-desktop-portal-sause-print>")
+add_dependencies(tst_printwindow xdg-desktop-portal-sause-print)
+add_test(NAME tst_printwindow COMMAND tst_printwindow)
+set_tests_properties(tst_printwindow PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen" TIMEOUT 60)
