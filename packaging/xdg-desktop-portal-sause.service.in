@@ -1,0 +1,12 @@
+[Unit]
+Description=Portal service (sause: files through Filer)
+PartOf=graphical-session.target
+After=graphical-session.target
+Requisite=graphical-session.target
+
+[Service]
+Type=dbus
+BusName=@PORTAL_BUS_NAME@
+ExecStart=@CMAKE_INSTALL_FULL_LIBEXECDIR@/@PROJECT_NAME@
+Restart=on-failure
+Slice=session.slice

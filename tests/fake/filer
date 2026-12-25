@@ -1,0 +1,16 @@
+#!/bin/sh
+# Stands in for Filer: writes down the request, then does what the title says.
+request=$(cat)
+printf '%s\n' "$*" > "$FAKE_LOG/$$.args"
+printf '%s' "$request" > "$FAKE_LOG/$$.part" && mv "$FAKE_LOG/$$.part" "$FAKE_LOG/$$.json"
+case "$request" in
+*'"title":"cancel"'*) exit 1 ;;
+*'"title":"refuse"'*) exit 2 ;;
+*'"title":"crash"'*) kill -SEGV $$ ;;
+*'"title":"garbage"'*) echo 'no json' ;;
+*'"title":"foreign"'*) echo '{"uris":["https://example.org/a","sftp://host/b"]}' ;;
+*'"title":"noscope"'*) echo 'Failed to start transient scope unit: no' >&2; exit 1 ;;
+*'"title":"wait"'*) exec sleep 60 ;;
+*'"title":"stubborn"'*) trap '' TERM; while :; do sleep 0.1; done ;;
+*) cat "$FAKE_LOG/answer" ;;
+esac

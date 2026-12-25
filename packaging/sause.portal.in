@@ -1,0 +1,4 @@
+[portal]
+DBusName=@PORTAL_BUS_NAME@
+Interfaces=org.freedesktop.impl.portal.FileChooser;
+UseIn=niri

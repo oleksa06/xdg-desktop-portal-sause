@@ -1,0 +1,4 @@
+[D-BUS Service]
+Name=@PORTAL_BUS_NAME@
+Exec=@CMAKE_INSTALL_FULL_LIBEXECDIR@/@PROJECT_NAME@
+SystemdService=@PROJECT_NAME@.service

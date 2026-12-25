@@ -1,0 +1,12 @@
+qt_add_library(portal_service STATIC
+  bustypes.cpp bustypes.h
+  filechooser.cpp filechooser.h
+  filer.cpp filer.h
+  names.cpp names.h
+  request.cpp request.h)
+target_include_directories(portal_service PUBLIC ${CMAKE_CURRENT_SOURCE_DIR} ${CMAKE_BINARY_DIR}/generated)
+target_link_libraries(portal_service PUBLIC Qt6::Core Qt6::DBus PRIVATE portal_flags)
+
+qt_add_executable(xdg-desktop-portal-sause main.cpp)
+target_link_libraries(xdg-desktop-portal-sause PRIVATE portal_service portal_flags)
+install(TARGETS xdg-desktop-portal-sause RUNTIME DESTINATION ${CMAKE_INSTALL_LIBEXECDIR})

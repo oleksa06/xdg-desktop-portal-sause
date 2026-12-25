@@ -1,0 +1,6 @@
+// Generated from the top CMakeLists.txt.
+#pragma once
+
+#define APP_NAME "@PROJECT_NAME@"
+#define APP_VERSION "@PROJECT_VERSION@"
+#define BUS_NAME "@PORTAL_BUS_NAME@"
