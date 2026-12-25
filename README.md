@@ -10,7 +10,7 @@ else is left to the portals that are there already.
 
 | Interface | |
 |---|---|
-| FileChooser: OpenFile, SaveFile, SaveFiles | done, not yet switched on |
+| FileChooser: OpenFile, SaveFile, SaveFiles | done |
 | ScreenCast | planned |
 | Screenshot, PickColor | to be seen |
 
@@ -35,6 +35,19 @@ Installing changes nothing by itself: which portal answers is written in
 `portals.conf(5)`. A file in `~/.config/xdg-desktop-portal/` replaces the one of
 the system as a whole, so it has to hold all of its lines. `xdg-desktop-portal`
 reads it when it starts.
+
+`~/.config/xdg-desktop-portal/niri-portals.conf`, with everything but files left as it was:
+
+    [preferred]
+    default=gnome;gtk;
+    org.freedesktop.impl.portal.FileChooser=sause;
+    org.freedesktop.impl.portal.Access=gtk;
+    org.freedesktop.impl.portal.Notification=gtk;
+    org.freedesktop.impl.portal.Secret=gnome-keyring;
+
+Back to how it was:
+
+    rm ~/.config/xdg-desktop-portal/niri-portals.conf; systemctl --user restart xdg-desktop-portal
 
 ## When something goes wrong
 
