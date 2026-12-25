@@ -54,6 +54,15 @@ anything the others can do:
     org.freedesktop.impl.portal.ScreenCast=sause;
     org.freedesktop.impl.portal.Screenshot=sause;
     org.freedesktop.impl.portal.Secret=gnome-keyring;
+    org.freedesktop.impl.portal.GlobalShortcuts=none;
+    org.freedesktop.impl.portal.RemoteDesktop=none;
+    org.freedesktop.impl.portal.InputCapture=none;
+    org.freedesktop.impl.portal.Clipboard=none;
+    org.freedesktop.impl.portal.Wallpaper=none;
+    org.freedesktop.impl.portal.Background=none;
+    org.freedesktop.impl.portal.Usb=none;
+
+The lines with `none` keep the GNOME portal out as long as it is installed.
 
 For the window that asks what to share: `packaging/niri.kdl` as `~/.config/niri/portal.kdl`, included in
 `config.kdl`. With `float-layers.patch` also `NIRI_FLOAT_ON_TOP=dev.sause.portal` in
