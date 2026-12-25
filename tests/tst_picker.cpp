@@ -182,10 +182,10 @@ private slots:
         QStringList seen;
         for (int i = 0; i < 12; ++i) {
             key(Qt::Key_Tab);
-            QQuickItem* i = win_->activeFocusItem();
-            while (i && i->objectName().isEmpty()) i = i->parentItem();  // a tile stands for its list
-            if (i) seen << i->objectName();
-            if (seen.last() == "grid"_L1 && picker_->chosen().isEmpty()) {
+            QQuickItem* item = win_->activeFocusItem();
+            while (item && item->objectName().isEmpty()) item = item->parentItem();  // a tile stands for its list
+            if (item) seen << item->objectName();
+            if (!seen.isEmpty() && seen.last() == "grid"_L1 && picker_->chosen().isEmpty()) {
                 key(Qt::Key_Right);
                 QCOMPARE(picker_->chosen(), u"window:2"_s);
             }
