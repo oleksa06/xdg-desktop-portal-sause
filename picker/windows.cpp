@@ -15,6 +15,7 @@ static quint64 idOf(const QJsonValue& v) { return quint64(v.toInteger()); }
 Windows::Window Windows::read(const QJsonObject& w) const {
     Window out;
     out.id = idOf(w[u"id"_s]);
+    out.pid = w[u"pid"_s].toInteger();
     out.app = w[u"app_id"_s].toString();
     out.rawTitle = w[u"title"_s].toString();
     const Programs::Entry program = programs_.find(out.app);
@@ -73,6 +74,11 @@ qsizetype Windows::rowOf(quint64 id) const {
 const Windows::Window* Windows::find(quint64 id) const {
     const qsizetype row = rowOf(id);
     return row < 0 ? nullptr : &all_[row];
+}
+
+QString Windows::appOf(qint64 pid) const {
+    const auto it = std::ranges::find_if(all_, [pid](const Window& w) { return pid > 0 && w.pid == pid && !w.app.isEmpty(); });
+    return it == all_.end() ? QString() : it->app;
 }
 
 QVariant Windows::data(const QModelIndex& index, int role) const {

@@ -40,7 +40,7 @@ int main(int argc, char** argv) {
     if (scene == "stacked"_L1) niri.outputs.insert(u"HDMI-A-1"_s, FakeNiri::output(u"HDMI-A-1"_s, u"A television with a very long name"_s, 1920, -2160, 3840, 2160, 60));
     if (scene == "lost"_L1) qputenv("NIRI_SOCKET", "/nowhere");
 
-    Picker::request = {scene == "unknown"_L1 ? QString() : scene == "windowsonly"_L1 ? u"com.obsproject.Studio"_s : u"zen"_s, scene != "screensonly"_L1, scene != "windowsonly"_L1, scene != "unknown"_L1};
+    Picker::request = {scene == "unknown"_L1 ? QString() : scene == "windowsonly"_L1 ? u"com.obsproject.Studio"_s : u"zen"_s, 0, scene != "screensonly"_L1, scene != "windowsonly"_L1, scene != "unknown"_L1};
     QQmlApplicationEngine engine;
     setupEngine(engine);
     engine.loadFromModule("Sause.Picker", "Main");

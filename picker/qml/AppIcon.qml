@@ -11,7 +11,7 @@ Item {
     Image {
         id: picture
         anchors.fill: parent
-        source: root.name ? "image://icon/" + Picker.hex(root.name) : ""
+        source: Picker.iconSource(root.name)
         sourceSize: Qt.size(root.size * Screen.devicePixelRatio, root.size * Screen.devicePixelRatio)
         mipmap: true
         fillMode: Image.PreserveAspectFit

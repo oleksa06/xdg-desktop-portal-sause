@@ -17,6 +17,7 @@ class Session : public QObject {
 
 public:
     ~Session() override;
+    QString program() const;  // unique name of the one behind the portal, as its handle says; or empty
     void end();  // from our side: tells the portal. Deletes this later
 
 signals:

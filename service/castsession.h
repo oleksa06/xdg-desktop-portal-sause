@@ -25,6 +25,7 @@ public:
 private:
     void restore(const QString& app);
     void ask(const QString& app);
+    void openWindow(const QString& app, qint64 pid);
     void capture(const Source& source, bool remember);
     void answer(const NiriCast::Stream& stream, std::optional<quint64> serial);
     void release();  // everything that is running

@@ -1,6 +1,7 @@
 #include "session.h"
 
 #include <QDBusVariant>
+#include <QRegularExpression>
 #include <QVariantMap>
 
 using namespace Qt::StringLiterals;
@@ -16,6 +17,12 @@ Session::Session(Sessions* all, const QDBusConnection& bus, const QString& path,
 
 Session::~Session() {
     if (all_) all_->open_.remove(path_);
+}
+
+QString Session::program() const {
+    static const QRegularExpression name(u"^1_[0-9]+$"_s);
+    const QString sender = path_.section(u'/', -2, -2);  // ":1.23" is written as "1_23"
+    return name.match(sender).hasMatch() ? u':' + QString(sender).replace(u'_', u'.') : QString();
 }
 
 void Session::end() {

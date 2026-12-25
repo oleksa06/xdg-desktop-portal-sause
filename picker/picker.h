@@ -16,8 +16,8 @@ class Picker : public QObject {
     Q_OBJECT
     QML_ELEMENT
     QML_SINGLETON
-    Q_PROPERTY(QString question READ question CONSTANT)
-    Q_PROPERTY(QString askerIcon READ askerIcon CONSTANT)
+    Q_PROPERTY(QString question READ question NOTIFY askerChanged)
+    Q_PROPERTY(QString askerIcon READ askerIcon NOTIFY askerChanged)
     Q_PROPERTY(int wakeAfter MEMBER wakeAfter CONSTANT)
     Q_PROPERTY(bool wantsWindows READ wantsWindows CONSTANT)
     Q_PROPERTY(bool wantsMonitors READ wantsMonitors CONSTANT)
@@ -53,13 +53,14 @@ public:
     QString chosen() const { return chosen_; }
     void setChosen(const QString& key);
 
-    Q_INVOKABLE static QString hex(const QString& text) { return QString::fromLatin1(text.toUtf8().toHex()); }
+    Q_INVOKABLE static QString iconSource(const QString& name);  // empty if there is no such icon
     Q_INVOKABLE static bool isTyping(const QString& text) { return !text.isEmpty() && text[0].isPrint() && !text[0].isSpace(); }
     Q_INVOKABLE bool share(bool remember);  // false: nothing is chosen
     Q_INVOKABLE int rowOf(const QString& key) const;       // among the windows found
     Q_INVOKABLE QString windowAt(int row) const;           // "window:..." of a row, or empty
 
 signals:
+    void askerChanged();
     void monitorsChanged();
     void stateChanged();
     void searchChanged();
@@ -67,6 +68,7 @@ signals:
 
 private:
     bool visible(const QString& key) const;
+    void findAsker();
     void check();  // gives up a choice that is gone
     void setState(State state);
     void takeOutputs(const QJsonObject& all);
@@ -77,5 +79,6 @@ private:
     Niri niri_;
     QVariantList monitors_;
     QString search_, chosen_;
+    QString asker_;  // an id, or what is known instead
     State state_ = Waiting;
 };

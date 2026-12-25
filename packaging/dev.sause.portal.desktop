@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Share Your Screen
+Comment=Asks what a program may see
+Exec=/usr/lib/xdg-desktop-portal-sause-picker
+NoDisplay=true

@@ -147,7 +147,7 @@ private slots:
         QString session;
         const Answer a = share({{u"types"_s, 3u}, {u"cursor_mode"_s, 4u}}, &session);
         QCOMPARE(a.response, 0u);
-        QCOMPARE(question(), (QJsonObject{{u"app"_s, u"org.example.App"_s}, {u"windows"_s, true}, {u"monitors"_s, true}, {u"remember"_s, false}}));
+        QCOMPARE(question(), (QJsonObject{{u"app"_s, u"org.example.App"_s}, {u"pid"_s, 0}, {u"windows"_s, true}, {u"monitors"_s, true}, {u"remember"_s, false}}));
         QCOMPARE(niri_->recorded.size(), 1);
         QCOMPARE(niri_->recorded[0][0].toString(), u"RecordWindow"_s);
         const QVariantMap how = qdbus_cast<QVariantMap>(niri_->recorded[0][1]);
@@ -182,6 +182,16 @@ private slots:
         QCOMPARE(s.about[u"source_type"_s], QVariant(1u));
         QCOMPARE(qdbus_cast<QPoint>(s.about[u"position"_s]), QPoint(1920, 0));
         QCOMPARE(qdbus_cast<QSize>(s.about[u"size"_s]), QSize(2560, 1440));
+    }
+
+    void unknownProgram() {
+        pick("refuse");
+        const QString s = kDesktop + u"/session/%1/a"_s.arg(me_.baseService().sliced(1).replace(u'.', u'_'));
+        QCOMPARE(wait(send(kDesktop, kCast, u"CreateSession"_s, {object(request()), object(s), QString(), QVariantMap()})).response, 0u);
+        QCOMPARE(select(s, {}).response, 0u);
+        QCOMPARE(wait(send(kDesktop, kCast, u"Start"_s, {object(request()), object(s), QString(), QString(), QVariantMap()})).response, 1u);
+        QCOMPARE(question()[u"app"_s].toString(), QString());
+        QCOMPARE(question()[u"pid"_s].toInteger(), QCoreApplication::applicationPid());
     }
 
     void withoutSerial() {

@@ -1,6 +1,7 @@
 #include "castsession.h"
 
 #include <QCoreApplication>
+#include <QDBusPendingCallWatcher>
 #include <QDebug>
 #include <QJsonArray>
 #include <QJsonDocument>
@@ -96,7 +97,21 @@ static QString picker() {
 }
 
 void CastSession::ask(const QString& app) {
-    const QJsonObject json{{u"app"_s, app}, {u"windows"_s, bool(types_ & ScreenCast::Window)}, {u"monitors"_s, bool(types_ & ScreenCast::Monitor)}, {u"remember"_s, persist_ > 0}};
+    const QString program = app.isEmpty() ? session_->program() : QString();
+    if (program.isEmpty()) return openWindow(app, 0);
+    QDBusMessage m = QDBusMessage::createMethodCall(u"org.freedesktop.DBus"_s, u"/org/freedesktop/DBus"_s, u"org.freedesktop.DBus"_s, u"GetConnectionUnixProcessID"_s);
+    m << program;
+    auto* watcher = new QDBusPendingCallWatcher(bus_.asyncCall(m), this);
+    connect(watcher, &QDBusPendingCallWatcher::finished, this, [this, watcher, request = request_] {
+        watcher->deleteLater();
+        const QDBusMessage r = watcher->reply();
+        if (state_ != Starting || !request || request != request_) return;
+        openWindow({}, r.type() == QDBusMessage::ReplyMessage ? r.arguments().value(0).toUInt() : 0);
+    });
+}
+
+void CastSession::openWindow(const QString& app, qint64 pid) {
+    const QJsonObject json{{u"app"_s, app}, {u"pid"_s, pid}, {u"windows"_s, bool(types_ & ScreenCast::Window)}, {u"monitors"_s, bool(types_ & ScreenCast::Monitor)}, {u"remember"_s, persist_ > 0}};
     // It belongs to us and goes when we go: nobody would hear its answer.
     window_ = new Helper(this);
     connect(window_, &Helper::finished, this, [this](const Helper::Result& result) {

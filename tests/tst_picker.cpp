@@ -26,7 +26,7 @@ class TestPicker : public QObject {
     static QJsonObject two() {
         return {{u"DP-2"_s, FakeNiri::output(u"DP-2"_s, u"Right"_s, 1920, 0, 2560, 1440, 180)}, {u"DP-3"_s, FakeNiri::output(u"DP-3"_s, u"Left"_s, 0, 0, 1920, 1080, 60)}};
     }
-    void open(const PickRequest& request = {u"zen"_s, true, true, true}, int wake = 0) {
+    void open(const PickRequest& request = {u"zen"_s, 0, true, true, true}, int wake = 0) {
         engine_.reset();
         Picker::request = request;
         Picker::answer.clear();
@@ -87,7 +87,7 @@ private slots:
     }
     void cleanup() {
         engine_.reset();
-        QCOMPARE(warnings_, QStringList());
+        QVERIFY2(warnings_.isEmpty(), qPrintable(warnings_.join(u" | "_s)));
     }
 
     void startsWithoutChoice() {
@@ -119,7 +119,7 @@ private slots:
         click(u"old"_s);
         click(u"Share"_s);
         QCOMPARE(answer()[u"remember"_s], true);
-        open({u"zen"_s, true, true, false});
+        open({u"zen"_s, 0, true, true, false});
         QVERIFY(!holding(win_->contentItem(), u"Remember for this app"_s));
     }
 
@@ -196,7 +196,7 @@ private slots:
 
     // Somebody is typing when the window comes up, and hits Enter.
     void typingOnDoesNotAgree() {
-        open({u"zen"_s, true, true, true}, 400);
+        open({u"zen"_s, 0, true, true, true}, 400);
         type(u"newest"_s);
         key(Qt::Key_Return);
         key(Qt::Key_Return);
@@ -269,12 +269,12 @@ private slots:
     }
 
     void onlyWhatWasAskedFor() {
-        open({u"zen"_s, true, false, true});
+        open({u"zen"_s, 0, true, false, true});
         QVERIFY(!holding(win_->contentItem(), u"Newest"_s));
         QCOMPARE(at(u"DP-2"_s), QPoint(-1, -1));
         picker_->setChosen(u"monitor:DP-2"_s);
         QCOMPARE(picker_->chosen(), QString());
-        open({u"zen"_s, false, true, true});
+        open({u"zen"_s, 0, false, true, true});
         QCOMPARE(at(u"old"_s), QPoint(-1, -1));
         picker_->setChosen(u"window:1"_s);
         QCOMPARE(picker_->chosen(), QString());
@@ -292,11 +292,25 @@ private slots:
 
     void names() {
         QCOMPARE(harmless(u"a\nb\u202Ec  d"_s), u"a bc d"_s);
-        open({QString(), true, true, false});
+        open({QString(), 0, true, true, false});
         QCOMPARE(picker_->question(), u"An unknown program wants to share your screen"_s);
-        open({u"org.example.<b>Nowhere"_s, true, true, false});
+        open({u"org.example.<b>Nowhere"_s, 0, true, true, false});
         QCOMPARE(picker_->question(), u"org.example.<b>Nowhere wants to share your screen"_s);
         QVERIFY(layout::otherLayouts(u"яут"_s).contains(u"zen"_s));
+    }
+
+    // The portal does not know who asks, only the process.
+    void knownByProcess() {
+        niri_->windows.append(FakeNiri::window(5, u"com.example.Asker"_s, u"x"_s, 0, 4242));
+        open({QString(), 4242, true, true, false});
+        QCOMPARE(picker_->question(), u"com.example.Asker wants to share your screen"_s);
+        QVERIFY(holding(win_->contentItem(), picker_->question()));
+        open({QString(), QCoreApplication::applicationPid(), true, true, false});  // without a window
+        QCOMPARE(picker_->question(), u"tst_picker wants to share your screen"_s);
+        open({QString(), 999999999, true, true, false});
+        QCOMPARE(picker_->question(), u"An unknown program wants to share your screen"_s);
+        open({u"org.example.Real"_s, 4242, true, true, false});  // the portal is right
+        QCOMPARE(picker_->question(), u"org.example.Real wants to share your screen"_s);
     }
 
     void program_data() {

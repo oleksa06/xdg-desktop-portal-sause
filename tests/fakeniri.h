@@ -28,8 +28,8 @@ public:
         server_.listen(dir_.filePath(QStringLiteral("niri.sock")));
         qputenv("NIRI_SOCKET", server_.fullServerName().toUtf8());
     }
-    static QJsonObject window(int id, const QString& app, const QString& title, int used = 0) {
-        return {{QStringLiteral("id"), id}, {QStringLiteral("app_id"), app}, {QStringLiteral("title"), title},
+    static QJsonObject window(int id, const QString& app, const QString& title, int used = 0, qint64 pid = 1) {
+        return {{QStringLiteral("pid"), pid}, {QStringLiteral("id"), id}, {QStringLiteral("app_id"), app}, {QStringLiteral("title"), title},
                 {QStringLiteral("focus_timestamp"), QJsonObject{{QStringLiteral("secs"), used}, {QStringLiteral("nanos"), 0}}}};
     }
     static QJsonObject output(const QString& name, const QString& model, int x, int y, int w, int h, int hz) {

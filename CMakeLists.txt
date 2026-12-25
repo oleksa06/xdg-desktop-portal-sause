@@ -46,5 +46,6 @@ foreach(file xdg-desktop-portal-sause.service ${PORTAL_BUS_NAME}.service sause.p
 endforeach()
 install(FILES ${CMAKE_BINARY_DIR}/packaging/xdg-desktop-portal-sause.service DESTINATION lib/systemd/user)
 install(FILES ${CMAKE_BINARY_DIR}/packaging/${PORTAL_BUS_NAME}.service DESTINATION ${CMAKE_INSTALL_DATADIR}/dbus-1/services)
+install(FILES packaging/${PORTAL_PICKER_ID}.desktop DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)
 install(FILES packaging/niri.kdl DESTINATION ${CMAKE_INSTALL_DATADIR}/${PROJECT_NAME})
 install(FILES ${CMAKE_BINARY_DIR}/packaging/sause.portal DESTINATION ${CMAKE_INSTALL_DATADIR}/xdg-desktop-portal/portals)
