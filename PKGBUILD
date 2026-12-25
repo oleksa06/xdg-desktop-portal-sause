@@ -11,6 +11,8 @@ depends=(
   'libgcc'
   'libstdc++'
   'qt6-base'
+  'qt6-declarative'       # the window that asks what to share
+  'qt6-svg'               # icons
   'systemd'               # systemd-run: Filer outlives a restart of the portal
   'xdg-desktop-portal'    # programs talk to it, and it talks to us
 )

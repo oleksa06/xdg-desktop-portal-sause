@@ -11,3 +11,14 @@ endfunction()
 
 portal_test(tst_names)
 portal_test(tst_filechooser)
+
+# Renders the real picker to PNG files; see README.
+qt_add_executable(picker-shot shot.cpp fakeniri.h)
+target_link_libraries(picker-shot PRIVATE portal_picker portal_pickerplugin portal_flags)
+
+qt_add_executable(tst_picker tst_picker.cpp fakeniri.h)
+target_link_libraries(tst_picker PRIVATE Qt6::Test portal_picker portal_pickerplugin portal_flags)
+target_compile_definitions(tst_picker PRIVATE PICKER_BINARY="$<TARGET_FILE:xdg-desktop-portal-sause-picker>")
+add_dependencies(tst_picker xdg-desktop-portal-sause-picker)
+add_test(NAME tst_picker COMMAND tst_picker)
+set_tests_properties(tst_picker PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")

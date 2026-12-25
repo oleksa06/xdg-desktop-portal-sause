@@ -11,7 +11,7 @@ else is left to the portals that are there already.
 | Interface | |
 |---|---|
 | FileChooser: OpenFile, SaveFile, SaveFiles | done |
-| ScreenCast | planned |
+| ScreenCast | the window to choose is there, not connected yet |
 | Screenshot, PickColor | to be seen |
 
 Extra check boxes and lists of a program (`choices`) are not shown; they keep
@@ -26,6 +26,9 @@ To build: `cmake`, `ninja`, `git` and a C++20 compiler (`base-devel`).
 
     cmake --preset release && cmake --build --preset release && ctest --preset release
     cmake --preset asan && cmake --build --preset asan && ctest --preset asan
+
+`build/tests/picker-shot OUT.png SCENE` saves a picture of the window that asks what to share, with made up
+windows; the scenes are listed at the top of `tests/shot.cpp`. Run it with `QT_QPA_PLATFORM=offscreen`.
 
 `-DPORTAL_PROBE=ON` also builds `portal-probe`, which tries capturing on the real niri. It opens a
 window and needs `libpipewire`, `libglvnd` and `libdrm`; `--check` does neither.

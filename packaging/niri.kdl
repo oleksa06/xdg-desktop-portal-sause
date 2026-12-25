@@ -1,0 +1,19 @@
+// The window that asks what a program may see. The size is the one of the window.
+window-rule {
+    match app-id=r#"^dev\.sause\.portal$"#
+    open-floating true
+    open-focused true
+    default-column-width { fixed 720; }
+    default-window-height { fixed 520; }
+    geometry-corner-radius 14
+    clip-to-geometry true
+    // It lists the titles of all windows: not for those who already see the screen.
+    block-out-from "screencast"
+    shadow {
+        on
+        softness 26
+        spread 4
+        offset x=0 y=8
+        color "#00000070"
+    }
+}
