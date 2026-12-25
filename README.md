@@ -12,7 +12,7 @@ lets one choose what. Everything else is left to the portals that are there alre
 | Interface | |
 |---|---|
 | FileChooser: OpenFile, SaveFile, SaveFiles | done |
-| ScreenCast: windows and monitors, remembered choices | done, not yet switched on; one window or monitor at a time |
+| ScreenCast: windows and monitors, remembered choices | done; one window or monitor at a time |
 | Screenshot, PickColor | to be seen |
 
 Extra check boxes and lists of a program (`choices`) are not shown; they keep
@@ -44,16 +44,25 @@ Installing changes nothing by itself: which portal answers is written in
 the system as a whole, so it has to hold all of its lines. `xdg-desktop-portal`
 reads it when it starts.
 
-`~/.config/xdg-desktop-portal/niri-portals.conf`, with everything but files left as it was:
+`~/.config/xdg-desktop-portal/niri-portals.conf`, with everything but files and sharing left as it was:
 
     [preferred]
     default=gnome;gtk;
     org.freedesktop.impl.portal.FileChooser=sause;
+    org.freedesktop.impl.portal.ScreenCast=sause;
     org.freedesktop.impl.portal.Access=gtk;
     org.freedesktop.impl.portal.Notification=gtk;
     org.freedesktop.impl.portal.Secret=gnome-keyring;
 
-Back to how it was:
+For the window that asks what to share: `packaging/niri.kdl` as `~/.config/niri/portal.kdl`, included in
+`config.kdl`. With `float-layers.patch` also `NIRI_FLOAT_ON_TOP=dev.sause.portal` in
+`~/.config/environment.d/niri-float.conf`, or it sinks below tiled windows.
+
+Only sharing back to GNOME:
+
+    sed -i '/ScreenCast=sause/d' ~/.config/xdg-desktop-portal/niri-portals.conf; systemctl --user restart xdg-desktop-portal
+
+All of it back to how it was:
 
     rm ~/.config/xdg-desktop-portal/niri-portals.conf; systemctl --user restart xdg-desktop-portal
 
