@@ -45,23 +45,22 @@ Installing changes nothing by itself: which portal answers is written in
 the system as a whole, so it has to hold all of its lines. `xdg-desktop-portal`
 reads it when it starts.
 
-`~/.config/xdg-desktop-portal/niri-portals.conf`, with everything but files and sharing left as it was:
+`~/.config/xdg-desktop-portal/niri-portals.conf`, in which the GNOME portal answers nothing any more:
 
     [preferred]
-    default=gnome;gtk;
+    default=gtk;
     org.freedesktop.impl.portal.FileChooser=sause;
     org.freedesktop.impl.portal.ScreenCast=sause;
-    org.freedesktop.impl.portal.Access=gtk;
-    org.freedesktop.impl.portal.Notification=gtk;
+    org.freedesktop.impl.portal.Screenshot=sause;
     org.freedesktop.impl.portal.Secret=gnome-keyring;
 
 For the window that asks what to share: `packaging/niri.kdl` as `~/.config/niri/portal.kdl`, included in
 `config.kdl`. With `float-layers.patch` also `NIRI_FLOAT_ON_TOP=dev.sause.portal` in
 `~/.config/environment.d/niri-float.conf`, or it sinks below tiled windows.
 
-Only sharing back to GNOME:
+As long as the GNOME portal is installed: back to where it did everything but files and sharing:
 
-    sed -i '/ScreenCast=sause/d' ~/.config/xdg-desktop-portal/niri-portals.conf; systemctl --user restart xdg-desktop-portal
+    cd ~/.config/xdg-desktop-portal && mv niri-portals.conf.step4 niri-portals.conf && systemctl --user restart xdg-desktop-portal
 
 All of it back to how it was:
 
