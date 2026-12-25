@@ -62,19 +62,16 @@ anything the others can do:
     org.freedesktop.impl.portal.Background=none;
     org.freedesktop.impl.portal.Usb=none;
 
-The lines with `none` keep the GNOME portal out as long as it is installed.
+The lines with `none` kept the GNOME portal out while it was installed. They do no harm.
 
 For the window that asks what to share: `packaging/niri.kdl` as `~/.config/niri/portal.kdl`, included in
 `config.kdl`. With `float-layers.patch` also `NIRI_FLOAT_ON_TOP=dev.sause.portal` in
 `~/.config/environment.d/niri-float.conf`, or it sinks below tiled windows.
 
-As long as the GNOME portal is installed: back to where it did everything but files and sharing:
+Back to the GNOME portal, which was removed on 2026-12-25 together with Nautilus and Sushi:
 
-    cd ~/.config/xdg-desktop-portal && mv niri-portals.conf.step4 niri-portals.conf && systemctl --user restart xdg-desktop-portal
-
-All of it back to how it was:
-
-    rm ~/.config/xdg-desktop-portal/niri-portals.conf; systemctl --user restart xdg-desktop-portal
+    sudo pacman -S xdg-desktop-portal-gnome nautilus sushi
+    mv ~/.config/xdg-desktop-portal/niri-portals.conf{,.sause}; systemctl --user restart xdg-desktop-portal
 
 ## When something goes wrong
 
