@@ -429,6 +429,39 @@ private slots:
         QVERIFY(!listExists());
     }
 
+    void pickColor() {
+        const QString interface = u"org.freedesktop.impl.portal.Screenshot"_s;
+        const auto ask = [&](const QString& method, QString* handle = nullptr) {
+            const QString r = request();
+            if (handle) *handle = r;
+            if (niri_) niri_->picks = false;
+            return send(kDesktop, interface, method, {object(r), u"org.example.App"_s, QString(), QVariantMap()});
+        };
+        const Color blue{0.25, 0.5, 1.0};
+        const Pending chosen = ask(u"PickColor"_s);
+        QTRY_VERIFY(niri_->picks);
+        niri_->answerPick(niri_->picking.createReply(QVariantMap{{u"color"_s, QVariant::fromValue(blue)}}));
+        const Answer a = wait(chosen);
+        QCOMPARE(a.response, 0u);
+        QVERIFY(option<Color>(a.results, u"color"_s) == blue);
+
+        const Pending escaped = ask(u"PickColor"_s);
+        QTRY_VERIFY(niri_->picks);
+        niri_->answerPick(niri_->picking.createErrorReply(QDBusError::Failed, u"no color picked"_s));
+        QCOMPARE(wait(escaped).response, 1u);
+
+        QString handle;
+        const Pending withdrawn = ask(u"PickColor"_s, &handle);
+        QTRY_VERIFY(niri_->picks);
+        const Pending c = send(handle, u"org.freedesktop.impl.portal.Request"_s, u"Close"_s, {});
+        QCOMPARE(wait(withdrawn).response, 2u);
+        niri_->answerPick(niri_->picking.createReply(QVariantMap{{u"color"_s, QVariant::fromValue(blue)}}));  // too late
+
+        QCOMPARE(wait(ask(u"Screenshot"_s)).response, 2u);
+        niri_.reset();
+        QCOMPARE(wait(ask(u"PickColor"_s)).response, 2u);
+    }
+
     // What another niri has begun has the same numbers.
     void leftoversOfAnotherNiri() {
         service_->terminate();

@@ -75,6 +75,9 @@ public:
     bool silent = false;                  // no stream ever comes
     bool mute = false;                    // no session either, until answerLate()
     uint node = 70;
+    QDBusMessage picking;                 // waits for a colour
+    bool picks = false;
+    void answerPick(const QDBusMessage& reply) { bus_.send(reply); }
 
     void answerLate() {
         mute = false;
@@ -87,6 +90,10 @@ public:
         const QVariantList args = m.arguments();
         if (member == QLatin1String("GetWindows")) return bus_.send(m.createReply(QVariant::fromValue(windows)));
         if (member == QLatin1String("GetCurrentState")) return bus_.send(m.createReply({7u, QVariant::fromValue(monitors)}));
+        if (member == QLatin1String("PickColor")) {
+            picking = m;
+            return picks = true;
+        }
         if (member == QLatin1String("CreateSession")) {
             if (mute) late_ = m;
             else create(m);
@@ -115,7 +122,8 @@ public:
 
 private:
     static QStringList services() {
-        return {QStringLiteral("org.gnome.Mutter.ScreenCast"), QStringLiteral("org.gnome.Shell.Introspect"), QStringLiteral("org.gnome.Mutter.DisplayConfig")};
+        return {QStringLiteral("org.gnome.Mutter.ScreenCast"), QStringLiteral("org.gnome.Shell.Introspect"), QStringLiteral("org.gnome.Mutter.DisplayConfig"),
+                QStringLiteral("org.gnome.Shell.Screenshot")};
     }
     void create(const QDBusMessage& m) {
         const QString path = QStringLiteral("/org/gnome/Mutter/ScreenCast/Session/u%1").arg(++sessions_);

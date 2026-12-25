@@ -34,12 +34,17 @@ struct PortalStream {  // (ua{sv})
     uint node = 0;
     QVariantMap about;
 };
+struct Color {  // (ddd), from 0 to 1
+    double red = 0, green = 0, blue = 0;
+    bool operator==(const Color&) const = default;
+};
 struct RestoreData {  // (suv)
     QString vendor;
     uint version = 0;
     QDBusVariant data;
 };
 Q_DECLARE_METATYPE(PortalStream)
+Q_DECLARE_METATYPE(Color)
 Q_DECLARE_METATYPE(RestoreData)
 Q_DECLARE_METATYPE(FilterRule)
 Q_DECLARE_METATYPE(Filter)
@@ -57,6 +62,8 @@ const QDBusArgument& operator>>(const QDBusArgument& a, Choice& v);
 
 QDBusArgument& operator<<(QDBusArgument& a, const PortalStream& v);
 const QDBusArgument& operator>>(const QDBusArgument& a, PortalStream& v);
+QDBusArgument& operator<<(QDBusArgument& a, const Color& v);
+const QDBusArgument& operator>>(const QDBusArgument& a, Color& v);
 QDBusArgument& operator<<(QDBusArgument& a, const RestoreData& v);
 const QDBusArgument& operator>>(const QDBusArgument& a, RestoreData& v);
 

@@ -13,7 +13,8 @@ lets one choose what. Everything else is left to the portals that are there alre
 |---|---|
 | FileChooser: OpenFile, SaveFile, SaveFiles | done |
 | ScreenCast: windows and monitors, remembered choices | done; one window or monitor at a time |
-| Screenshot, PickColor | to be seen |
+| Screenshot: PickColor | done |
+| Screenshot: pictures of the screen | not made; the program gets a failure |
 
 Extra check boxes and lists of a program (`choices`) are not shown; they keep
 their default values.

@@ -27,6 +27,8 @@ const QDBusArgument& operator>>(const QDBusArgument& a, Choice& v) { return get(
 
 QDBusArgument& operator<<(QDBusArgument& a, const PortalStream& v) { return put(a, v.node, v.about); }
 const QDBusArgument& operator>>(const QDBusArgument& a, PortalStream& v) { return get(a, v.node, v.about); }
+QDBusArgument& operator<<(QDBusArgument& a, const Color& v) { return put(a, v.red, v.green, v.blue); }
+const QDBusArgument& operator>>(const QDBusArgument& a, Color& v) { return get(a, v.red, v.green, v.blue); }
 QDBusArgument& operator<<(QDBusArgument& a, const RestoreData& v) { return put(a, v.vendor, v.version, v.data); }
 const QDBusArgument& operator>>(const QDBusArgument& a, RestoreData& v) { return get(a, v.vendor, v.version, v.data); }
 
@@ -43,5 +45,6 @@ void registerBusTypes() {
     qDBusRegisterMetaType<QList<Choice>>();
     qDBusRegisterMetaType<PortalStream>();
     qDBusRegisterMetaType<QList<PortalStream>>();
+    qDBusRegisterMetaType<Color>();
     qDBusRegisterMetaType<RestoreData>();
 }

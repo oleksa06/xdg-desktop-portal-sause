@@ -5,6 +5,9 @@
 #include <QProcess>
 #include <QTemporaryDir>
 
+#include <signal.h>
+#include <sys/prctl.h>
+
 class PrivateBus {
 public:
     bool start() {
@@ -14,6 +17,8 @@ public:
                    "</listen><policy context=\"default\"><allow send_destination=\"*\" eavesdrop=\"true\"/>"
                    "<allow eavesdrop=\"true\"/><allow own=\"*\"/></policy></busconfig>");
         conf.close();
+        // Not left over when the test crashes: ctest would wait for it forever.
+        daemon_.setChildProcessModifier([] { prctl(PR_SET_PDEATHSIG, SIGTERM); });
         daemon_.start(QStringLiteral("dbus-daemon"), {QStringLiteral("--nofork"), QStringLiteral("--print-address"), QStringLiteral("--config-file=") + conf.fileName()});
         if (!daemon_.waitForReadyRead(5000)) return false;
         address_ = QString::fromLatin1(daemon_.readLine().trimmed());
