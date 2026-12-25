@@ -1,4 +1,5 @@
 import QtQuick
+import Sause.Look
 
 Rectangle {
     id: root

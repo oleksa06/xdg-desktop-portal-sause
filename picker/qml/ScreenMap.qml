@@ -1,5 +1,6 @@
 pragma ComponentBehavior: Bound
 import QtQuick
+import Sause.Look
 
 // The monitors as they stand beside each other.
 Item {

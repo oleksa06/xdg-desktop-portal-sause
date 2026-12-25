@@ -77,6 +77,19 @@ QtObject {
     readonly property real screenScale: 0.14     // the most, or a single one would fill the window
     readonly property int screenDetails: 84      // narrower ones show only their name
 
+    // printing
+    readonly property int sheetPane: 272         // the side with the drawing of the paper
+    readonly property int sheetSize: 226         // its longer side
+    readonly property int sheetMargin: 18
+    readonly property int sheetGap: 8
+    readonly property int sheetLine: 4
+    readonly property int sheetRadius: 3
+    readonly property color sheet: "#e9e9e9"
+    readonly property color sheetInk: "#a9a9a9"
+    readonly property color sheetFaint: "#c9c9c9"
+    readonly property int labelWidth: 100        // before a field
+    readonly property int switchNarrow: 74       // of one side, when there are many
+
     // motion
     readonly property int quick: 120
     readonly property int normal: 180

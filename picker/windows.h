@@ -14,7 +14,6 @@ class Windows : public QAbstractListModel {
 public:
     struct Window {
         quint64 id = 0;
-        qint64 pid = 0;
         QString app, rawTitle;                // as niri says, for remembering
         QString title, program, iconName;     // to show
     };
@@ -23,7 +22,6 @@ public:
     explicit Windows(const Programs& programs, QObject* parent) : QAbstractListModel(parent), programs_(programs) {}
     void apply(const QString& event, const QJsonObject& body);
     const Window* find(quint64 id) const;
-    QString appOf(qint64 pid) const;  // empty if it has no window
 
     int rowCount(const QModelIndex& parent = {}) const override { return parent.isValid() ? 0 : int(all_.size()); }
     QVariant data(const QModelIndex& index, int role) const override;

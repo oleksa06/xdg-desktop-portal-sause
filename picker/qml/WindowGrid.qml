@@ -1,5 +1,6 @@
 pragma ComponentBehavior: Bound
 import QtQuick
+import Sause.Look
 
 // The windows as tiles. What is chosen is known by its key, so it stays the
 // same window when others come and go.

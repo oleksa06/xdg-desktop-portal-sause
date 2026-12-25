@@ -1,7 +1,5 @@
 #include "picker.h"
 
-#include <QFileInfo>
-#include <QIcon>
 #include <QJsonDocument>
 #include <QRectF>
 #include <QSize>
@@ -28,15 +26,13 @@ bool PickRequest::parse(const QByteArray& json, PickRequest& out) {
     return out.windows || out.monitors;
 }
 
-Picker::Picker(QObject* parent) : QObject(parent), asker_(request.app) {
+Picker::Picker(QObject* parent) : QObject(parent) {
+    connect(&asker_, &Asker::found, this, &Picker::askerChanged);
     found_.setSourceModel(&windows_);
     connect(&found_, &QAbstractItemModel::rowsRemoved, this, &Picker::check);
     connect(&niri_, &Niri::event, this, [this](const QString& name, const QJsonObject& body) {
         windows_.apply(name, body);
-        if (name == "WindowsChanged"_L1) {
-            findAsker();
-            setState(Ready);
-        }
+        if (name == "WindowsChanged"_L1) setState(Ready);
     });
     connect(&niri_, &Niri::outputs, this, &Picker::takeOutputs);
     connect(&niri_, &Niri::lost, this, [this] { setState(Lost); });
@@ -47,21 +43,11 @@ Picker::Picker(QObject* parent) : QObject(parent), asker_(request.app) {
 Picker::~Picker() { niri_.disconnect(this); }
 
 QString Picker::question() const {
-    const Programs::Entry program = programs_.find(asker_);
-    const QString name = program.name.isEmpty() ? harmless(asker_) : program.name;
-    if (name.isEmpty() && request.pid > 0 && state_ == Waiting) return {};  // known in a moment
-    return name.isEmpty() ? tr("An unknown program wants to share your screen") : tr("%1 wants to share your screen").arg(name);
+    if (!asker_.known()) return {};  // in a moment
+    return asker_.name().isEmpty() ? tr("An unknown program wants to share your screen") : tr("%1 wants to share your screen").arg(asker_.name());
 }
 
-QString Picker::askerIcon() const { return programs_.find(asker_).icon; }
-
-// Programs outside of a sandbox are told apart by the group of systemd they run in, and
-// a launcher may put all of them into its own.
-void Picker::findAsker() {
-    if (!asker_.isEmpty() || request.pid <= 0) return;
-    asker_ = windows_.appOf(request.pid);
-    if (asker_.isEmpty()) asker_ = QFileInfo(QFileInfo(u"/proc/%1/exe"_s.arg(request.pid)).symLinkTarget()).fileName();
-}
+QString Picker::askerIcon() const { return asker_.icon(); }
 
 void Picker::takeOutputs(const QJsonObject& all) {
     QVariantList next;
@@ -92,9 +78,7 @@ void Picker::takeOutputs(const QJsonObject& all) {
 void Picker::setState(State state) {
     if (state == state_) return;
     state_ = state;
-    if (state == Lost) findAsker();
     emit stateChanged();
-    emit askerChanged();
     if (state == Lost) setChosen({});  // the list may be old
 }
 
@@ -120,11 +104,6 @@ void Picker::setChosen(const QString& key) {
 
 void Picker::check() {
     if (!chosen_.isEmpty() && !visible(chosen_)) setChosen({});
-}
-
-QString Picker::iconSource(const QString& name) {
-    const bool there = name.startsWith(u'/') ? QFileInfo(name).isFile() : !name.isEmpty() && !name.contains(u'/') && QIcon::hasThemeIcon(name);
-    return there ? u"image://icon/"_s + QString::fromLatin1(name.toUtf8().toHex()) : QString();
 }
 
 int Picker::rowOf(const QString& key) const {

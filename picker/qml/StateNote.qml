@@ -1,4 +1,5 @@
 import QtQuick
+import Sause.Look
 
 // Says in place why there is nothing to choose.
 Column {

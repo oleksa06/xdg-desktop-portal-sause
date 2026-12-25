@@ -293,7 +293,7 @@ private slots:
     void names() {
         QCOMPARE(harmless(u"a\nb\u202Ec  d"_s), u"a bc d"_s);
         open({QString(), 0, true, true, false});
-        QCOMPARE(picker_->question(), u"An unknown program wants to share your screen"_s);
+        QTRY_COMPARE(picker_->question(), u"An unknown program wants to share your screen"_s);
         open({u"org.example.<b>Nowhere"_s, 0, true, true, false});
         QCOMPARE(picker_->question(), u"org.example.<b>Nowhere wants to share your screen"_s);
         QVERIFY(layout::otherLayouts(u"яут"_s).contains(u"zen"_s));
@@ -303,12 +303,12 @@ private slots:
     void knownByProcess() {
         niri_->windows.append(FakeNiri::window(5, u"com.example.Asker"_s, u"x"_s, 0, 4242));
         open({QString(), 4242, true, true, false});
-        QCOMPARE(picker_->question(), u"com.example.Asker wants to share your screen"_s);
+        QTRY_COMPARE(picker_->question(), u"com.example.Asker wants to share your screen"_s);
         QVERIFY(holding(win_->contentItem(), picker_->question()));
         open({QString(), QCoreApplication::applicationPid(), true, true, false});  // without a window
-        QCOMPARE(picker_->question(), u"tst_picker wants to share your screen"_s);
+        QTRY_COMPARE(picker_->question(), u"tst_picker wants to share your screen"_s);
         open({QString(), 999999999, true, true, false});
-        QCOMPARE(picker_->question(), u"An unknown program wants to share your screen"_s);
+        QTRY_COMPARE(picker_->question(), u"An unknown program wants to share your screen"_s);
         open({u"org.example.Real"_s, 4242, true, true, false});  // the portal is right
         QCOMPARE(picker_->question(), u"org.example.Real wants to share your screen"_s);
     }

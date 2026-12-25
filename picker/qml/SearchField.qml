@@ -1,4 +1,5 @@
 import QtQuick
+import Sause.Look
 
 // Narrows the windows while one types.
 Rectangle {

@@ -17,6 +17,7 @@ public:
                 while (s->canReadLine()) {
                     const QByteArray line = s->readLine().trimmed();
                     if (line == "\"Outputs\"") send(s, {{QStringLiteral("Ok"), QJsonObject{{QStringLiteral("Outputs"), outputs}}}});
+                    if (line == "\"Windows\"") send(s, {{QStringLiteral("Ok"), QJsonObject{{QStringLiteral("Windows"), windows}}}});
                     if (line != "\"EventStream\"") continue;
                     streams_ << s;
                     send(s, {{QStringLiteral("Ok"), QStringLiteral("Handled")}});

@@ -6,9 +6,10 @@ Rectangle {
     id: root
     property list<string> labels
     property int current
+    property int cell: Theme.switchWidth  // of one word
     signal picked(int index)
 
-    implicitWidth: labels.length * Theme.switchWidth + Theme.gapXs
+    implicitWidth: labels.length * root.cell + Theme.gapXs
     implicitHeight: Theme.control
     radius: Theme.radiusM
     color: Theme.hover
@@ -18,9 +19,9 @@ Rectangle {
     Keys.onRightPressed: root.picked(Math.min(labels.length - 1, current + 1))
 
     Rectangle {
-        x: Theme.gapXs / 2 + root.current * Theme.switchWidth
+        x: Theme.gapXs / 2 + root.current * root.cell
         anchors.verticalCenter: parent.verticalCenter
-        width: Theme.switchWidth
+        width: root.cell
         height: Theme.control - Theme.gapXs
         radius: Theme.radiusM - Theme.gapXs / 2
         color: Theme.pressed
@@ -34,7 +35,7 @@ Rectangle {
                 id: cell
                 required property int index
                 required property string modelData
-                width: Theme.switchWidth
+                width: root.cell
                 height: Theme.control
                 text: modelData
                 textFormat: Text.PlainText

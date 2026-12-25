@@ -1,4 +1,5 @@
 import QtQuick
+import Sause.Look
 
 Text {
     width: parent.width

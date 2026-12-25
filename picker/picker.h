@@ -7,6 +7,7 @@
 #include <QVariantList>
 #include <QtQml/qqmlregistration.h>
 
+#include "asker.h"
 #include "niri.h"
 #include "programs.h"
 #include "request.h"
@@ -53,7 +54,6 @@ public:
     QString chosen() const { return chosen_; }
     void setChosen(const QString& key);
 
-    Q_INVOKABLE static QString iconSource(const QString& name);  // empty if there is no such icon
     Q_INVOKABLE static bool isTyping(const QString& text) { return !text.isEmpty() && text[0].isPrint() && !text[0].isSpace(); }
     Q_INVOKABLE bool share(bool remember);  // false: nothing is chosen
     Q_INVOKABLE int rowOf(const QString& key) const;       // among the windows found
@@ -68,7 +68,6 @@ signals:
 
 private:
     bool visible(const QString& key) const;
-    void findAsker();
     void check();  // gives up a choice that is gone
     void setState(State state);
     void takeOutputs(const QJsonObject& all);
@@ -79,6 +78,6 @@ private:
     Niri niri_;
     QVariantList monitors_;
     QString search_, chosen_;
-    QString asker_;  // an id, or what is known instead
+    Asker asker_{programs_, request.app, request.pid, this};
     State state_ = Waiting;
 };

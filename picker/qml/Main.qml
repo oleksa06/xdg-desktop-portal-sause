@@ -1,5 +1,6 @@
 pragma ComponentBehavior: Bound
 import QtQuick
+import Sause.Look
 
 Window {
     id: win
@@ -37,7 +38,7 @@ Window {
     color: Theme.bg
     Component.onCompleted: list.forceActiveFocus()
 
-    Header { id: header; anchors { left: parent.left; right: parent.right; top: parent.top } }
+    AskHeader { id: header; icon: Picker.askerIcon; text: Picker.question; anchors { left: parent.left; right: parent.right; top: parent.top } }
 
     Item {
         id: tools

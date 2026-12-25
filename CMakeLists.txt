@@ -31,6 +31,7 @@ endif()
 configure_file(cmake/appinfo.h.in ${CMAKE_BINARY_DIR}/generated/appinfo.h @ONLY)
 
 add_subdirectory(service)
+add_subdirectory(look)
 add_subdirectory(picker)
 if(PORTAL_TESTS)
   enable_testing()
