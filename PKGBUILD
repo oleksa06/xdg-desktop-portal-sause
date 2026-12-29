@@ -4,7 +4,7 @@ pkgver=0.1.0
 pkgrel=1
 pkgdesc='Desktop portal for niri: files are chosen in Filer, windows, screens and prints in windows of its own'
 arch=('x86_64')
-license=('LicenseRef-none')
+license=('MIT')
 depends=(
   'filer'                 # the window that opens and saves files
   'glibc'
