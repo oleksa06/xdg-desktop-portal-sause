@@ -1,11 +1,13 @@
 # xdg-desktop-portal-sause
 
 A desktop portal for niri. When a program asks for a file, the window is
-[Filer](../filer) instead of Nautilus. When it asks to see the screen, a small window
+Filer instead of Nautilus. When it asks to see the screen, a small window
 lets one choose what. Everything else is left to the portals that are there already.
 
     program -> xdg-desktop-portal -> org.freedesktop.impl.portal.desktop.sause -> filer --choose -
                                                                              -> ...-sause-picker, then niri
+
+![The portal print dialog with Save as PDF selected](screenshots/print-dialog.png)
 
 ## State
 
@@ -14,7 +16,7 @@ lets one choose what. Everything else is left to the portals that are there alre
 | FileChooser: OpenFile, SaveFile, SaveFiles | done |
 | ScreenCast: windows and monitors, remembered choices | done; one window or monitor at a time |
 | Print: saving as PDF | done |
-| Print: real printers | not yet; there is no CUPS on this computer |
+| Print: real printers | unsupported |
 | Screenshot: PickColor | done |
 | Screenshot: pictures of the screen | not made; the program gets a failure |
 
@@ -104,7 +106,7 @@ For the window that asks what to share: `packaging/niri.kdl` as `~/.config/niri/
 `config.kdl`. With `float-layers.patch` also `NIRI_FLOAT_ON_TOP=dev.sause.portal` in
 `~/.config/environment.d/niri-float.conf`, or it sinks below tiled windows.
 
-Back to the GNOME portal, which was removed on 2026-12-25 together with Nautilus and Sushi:
+To switch back to the GNOME portal:
 
     sudo pacman -S xdg-desktop-portal-gnome nautilus sushi
     mv ~/.config/xdg-desktop-portal/niri-portals.conf{,.sause}; systemctl --user restart xdg-desktop-portal
